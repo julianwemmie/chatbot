@@ -14,7 +14,7 @@ function App() {
   const [inputValue, setInputValue] = useState("");
   const [conversation, setConversation] = useState<MessageParam[]>([]);
 
-  const handleClick = () => {
+  const sendMessage = () => {
     console.log('fetching')
     const newConversation = [...conversation, { role: 'user' as const, content: inputValue }];
     setConversation(newConversation);
@@ -30,6 +30,18 @@ function App() {
         const assistantMessage = getMessageParamFromMessage(data);
         setConversation(prev => [...prev, assistantMessage])
       })
+  }
+
+  const handleClick = () => {
+    sendMessage();
+    setInputValue('');
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      sendMessage();
+      setInputValue('');
+    }
   }
 
   const getMessageParamFromMessage = (message: Message): MessageParam => {
@@ -55,8 +67,18 @@ function App() {
 
   return (
     <div >
-      <input type="textarea" value={inputValue} onChange={(e) => setInputValue(e.target.value)} />
-      <button onClick={handleClick}>fetch</button>
+      <div style={{
+        display: "flex"
+      }}>
+        <input
+          type="textarea"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={handleKeyDown}
+        />
+        <button onClick={handleClick}>go</button>
+        <button onClick={() => setConversation([])}>reset</button>
+      </div>
       <div>{conversation.map((item: MessageParam) => <p key={`${item.role}-${item.content}`}>{item.role}: {renderContentBlock(item.content)}</p>)}</div>
     </div>
   );
