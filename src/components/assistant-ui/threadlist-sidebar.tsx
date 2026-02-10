@@ -50,7 +50,7 @@ export function ThreadListSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <a
-                href="https://github.com/assistant-ui/assistant-ui"
+                href="https://github.com/julianwemmie/chatbot"
                 target="_blank"
                 rel="noopener noreferrer"
               >
