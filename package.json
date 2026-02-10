@@ -9,8 +9,13 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.41",
     "@anthropic-ai/sdk": "^0.74.0",
+    "@assistant-ui/react": "^0.12.9",
+    "@assistant-ui/react-ai-sdk": "^1.3.6",
+    "@assistant-ui/react-markdown": "^0.12.3",
     "@tailwindcss/vite": "^4.1.18",
+    "ai": "^6.0.78",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^17.2.4",
@@ -19,11 +24,13 @@
     "radix-ui": "^1.4.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.18",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3",
-    "vite-express": "*"
+    "vite-express": "*",
+    "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@types/express": "^5.0.1",
