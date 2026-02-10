@@ -16,4 +16,4 @@ This is a coding bootcamp assignment. The following rules apply when helping wit
 - Providing full solutions to assignment problems
 
 ## How to Help
-When the user asks for help, guide them toward the answer rather than giving it directly. Use hints, ask leading questions, and explain concepts so they can write the code themselves. If it's a syntax or docs question, you can answer directly
+When the user asks for help, guide them toward the answer rather than giving it directly. Use hints, ask leading questions, and explain concepts so they can write the code themselves. If it's a syntax or docs question, you can answer directly. Always look at my current files or relevant files before you answer.

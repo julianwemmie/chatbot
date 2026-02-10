@@ -1,6 +1,9 @@
 import "./App.css";
 import { useState } from "react";
 import { ContentBlock, ContentBlockParam, Message, MessageParam } from "@anthropic-ai/sdk/resources";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
 
 /*
 export interface MessageParam {
@@ -37,7 +40,7 @@ function App() {
     setInputValue('');
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter') {
       sendMessage();
       setInputValue('');
@@ -66,21 +69,24 @@ function App() {
 
 
   return (
-    <div >
-      <div style={{
-        display: "flex"
-      }}>
-        <input
-          type="textarea"
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
-        <button onClick={handleClick}>go</button>
-        <button onClick={() => setConversation([])}>reset</button>
-      </div>
-      <div>{conversation.map((item: MessageParam) => <p key={`${item.role}-${item.content}`}>{item.role}: {renderContentBlock(item.content)}</p>)}</div>
-    </div>
+    <Card className="max-w-md mx-auto mt-20 ">
+      <CardHeader>
+        <CardTitle>Fractal Chat</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex">
+          <Textarea
+            className="resize-none min-h-10 max-h-40"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+          <Button onClick={handleClick}>go</Button>
+          <Button onClick={() => setConversation([])}>reset</Button>
+        </div>
+        <div>{conversation.map((item: MessageParam) => <p key={`${item.role}-${item.content}`}>{item.role}: {renderContentBlock(item.content)}</p>)}</div>
+      </CardContent>
+    </Card>
   );
 }
 
