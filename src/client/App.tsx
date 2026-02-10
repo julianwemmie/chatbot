@@ -1,34 +1,63 @@
 import "./App.css";
-
 import { useState } from "react";
+import { ContentBlock, ContentBlockParam, Message, MessageParam } from "@anthropic-ai/sdk/resources";
 
-import reactLogo from "./assets/react.svg";
+/*
+export interface MessageParam {
+  content: string | Array<ContentBlockParam>;
+
+  role: 'user' | 'assistant';
+}
+*/
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [inputValue, setInputValue] = useState("");
+  const [conversation, setConversation] = useState<MessageParam[]>([]);
+
+  const handleClick = () => {
+    console.log('fetching')
+    const newConversation = [...conversation, { role: 'user' as const, content: inputValue }];
+    setConversation(newConversation);
+    const res = fetch('http://localhost:3000/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ content: newConversation })
+    }).then(res => res.json())
+      .then(data => {
+        console.log('response:', data)
+        const assistantMessage = getMessageParamFromMessage(data);
+        setConversation(prev => [...prev, assistantMessage])
+      })
+  }
+
+  const getMessageParamFromMessage = (message: Message): MessageParam => {
+    const content = message.content.at(-1);
+    if (content?.type === 'text') {
+      return { role: message.role, content: content.text }
+    }
+    return { role: message.role, content: '' }
+  }
+
+  const renderContentBlock = (contentBlock: ContentBlockParam[] | string) => {
+    if (typeof contentBlock === 'string') {
+      return contentBlock;
+    }
+    return contentBlock.map((block, index) => {
+      if (block.type === 'text') {
+        return <p key={index}>{block.text}</p>
+      }
+      return null;
+    })
+  }
+
 
   return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <div >
+      <input type="textarea" value={inputValue} onChange={(e) => setInputValue(e.target.value)} />
+      <button onClick={handleClick}>fetch</button>
+      <div>{conversation.map((item: MessageParam) => <p key={`${item.role}-${item.content}`}>{item.role}: {renderContentBlock(item.content)}</p>)}</div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "name": "\u0017chatbot",
+  "name": "chatbot",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,6 +9,8 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.74.0",
+    "dotenv": "^17.2.4",
     "express": "^5.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
